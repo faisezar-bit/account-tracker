@@ -1,0 +1,233 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ACCOUNT TRACKER</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;
+
+ background:#090b10;
+
+ color:#fff;
+
+ font-family:Arial,sans-serif;
+
+}
+
+header{
+
+ background:#11151d;
+
+ padding:22px;
+
+ border-bottom:1px solid #292e38;
+
+ text-align:center;
+
+}
+
+h1{color:#ed334c;letter-spacing:2px}
+
+main{max-width:650px;margin:35px auto;padding:20px}
+
+.panel{
+
+ background:#151a24;
+
+ border:1px solid #303744;
+
+ border-radius:15px;
+
+ padding:22px;
+
+ margin-bottom:20px;
+
+}
+
+input{
+
+ width:100%;
+
+ padding:16px;
+
+ border-radius:9px;
+
+ border:1px solid #444d5c;
+
+ background:#090d15;
+
+ color:white;
+
+ font-size:16px;
+
+ margin:15px 0;
+
+ direction:ltr;
+
+}
+
+button{
+
+ width:100%;
+
+ padding:15px;
+
+ border:0;
+
+ border-radius:9px;
+
+ background:#df3049;
+
+ color:white;
+
+ font-size:17px;
+
+ font-weight:bold;
+
+}
+
+.item{
+
+ background:#202631;
+
+ padding:17px;
+
+ border-radius:9px;
+
+ margin-top:12px;
+
+}
+
+.muted{color:#a4adba;line-height:1.8}
+
+#result{margin-top:15px;line-height:1.8}
+
+footer{text-align:center;color:#777;padding:25px}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>ACCOUNT TRACKER</h1>
+
+<p>منصة تحليل الحسابات العامة</p>
+
+</header>
+
+<main>
+
+<div class="panel">
+
+<h2>إضافة حساب للتحليل</h2>
+
+<p class="muted">ضع رابط الحساب العام لاكتشاف المنصة والتحقق من الرابط.</p>
+
+<input id="profile" placeholder="ضع رابط الحساب هنا">
+
+<button onclick="analyze()">تحليل الحساب</button>
+
+<div id="result"></div>
+
+</div>
+
+<div class="panel">
+
+<h2>منصاتنا</h2>
+
+<div class="item">📷 Instagram</div>
+
+<div class="item">📘 Facebook</div>
+
+<div class="item">🎵 TikTok</div>
+
+</div>
+
+<div class="panel">
+
+<h2>نظام المراقبة</h2>
+
+<p class="muted">
+
+سيتم تطوير نظام لمقارنة البيانات العامة المتاحة
+
+ورصد التغييرات وإرسال التنبيهات الدورية.
+
+</p>
+
+</div>
+
+</main>
+
+<footer>
+
+ACCOUNT TRACKER © 2026
+
+</footer>
+
+<script>
+
+function analyze(){
+
+ const input=document.getElementById("profile").value.trim();
+
+ const result=document.getElementById("result");
+
+ try{
+
+  const url=new URL(input);
+
+  const host=url.hostname.toLowerCase().replace(/^www\./,"");
+
+  let platform="";
+
+  if(host==="instagram.com") platform="Instagram";
+
+  else if(host==="facebook.com" || host==="fb.com") platform="Facebook";
+
+  else if(host==="tiktok.com") platform="TikTok";
+
+  if(!platform){
+
+   result.innerHTML="⚠️ الرابط غير مدعوم أو غير صحيح.";
+
+   return;
+
+  }
+
+  result.innerHTML=
+
+   "✅ تم التعرف على المنصة: <b>"+platform+
+
+   "</b><br>تم التحقق من صيغة الرابط. ربط التحليل وجمع البيانات العامة سيأتي في المرحلة التالية.";
+
+ }catch(e){
+
+  result.innerHTML="⚠️ أدخل رابطاً صحيحاً يبدأ بـ https://";
+
+ }
+
+}
+
+</script>
+
+</body>
+
+</html>
